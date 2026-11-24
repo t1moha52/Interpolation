@@ -15,7 +15,7 @@ namespace Interpolation_WPF.ViewModels
         public ObservableCollection<PointInput> Points { get; } = new();
         public PointInput? SelectedPoint { get; set; }
 
-        private List<Models.Point> mathPoints = new();
+        private List<Models.Point> MathPoints = new();
 
         public RelayCommand AddPointCommand { get; set; }
         public RelayCommand InterpolateCommand { get; set; }
@@ -23,6 +23,7 @@ namespace Interpolation_WPF.ViewModels
         public RelayCommand DeleteCommand { get; set; }
         public RelayCommand ClearCommand { get; set; }
         public RelayCommand CalculatorCommand { get; set; }
+        public RelayCommand OpenGraphWindowCommand { get; set; }
 
 
         private Polynom? ResultPolynom { get; set; }
@@ -90,6 +91,7 @@ namespace Interpolation_WPF.ViewModels
             DeleteCommand = new RelayCommand(DeletePoint);
             ClearCommand = new RelayCommand(ClearPoints);
             CalculatorCommand = new RelayCommand(OpenCalculator);
+            OpenGraphWindowCommand = new RelayCommand(OpenGraphWindow);
         }
 
 
@@ -203,32 +205,32 @@ namespace Interpolation_WPF.ViewModels
                 return;
             }
 
-            mathPoints = Points.Select(p => p.ToMathPoint()).ToList();
+            MathPoints = Points.Select(p => p.ToMathPoint()).ToList();
 
             Lagrange lagrange = new Lagrange();
             Newton newton = new Newton();
             Hermit hermit = new Hermit();
 
-            if (lagrange.CanInterpolate(mathPoints))
+            if (lagrange.CanInterpolate(MathPoints))
             {
-                ResultPolynom = lagrange.Interpolate(mathPoints);
+                ResultPolynom = lagrange.Interpolate(MathPoints);
                 InterpolationResult = ResultPolynom.Display();
 
-                List<Polynom> lBases = lagrange.Lagrange_Bases(mathPoints);
+                List<Polynom> lBases = lagrange.Lagrange_Bases(MathPoints);
                 for(int i = 0; i < lBases.Count; i++)
                 {
                     LagrangeBases += $"L{i + 1}: " + lBases[i].Display() + "\n";
                 }
 
-                List<Polynom> nBases = newton.Newton_Bases(mathPoints);
+                List<Polynom> nBases = newton.Newton_Bases(MathPoints);
                 for (int i = 0; i < nBases.Count; i++)
                 {
                     NewtonBases += $"N{i + 1}: " + nBases[i].Display() + "\n";
                 }
             }
-            else if (hermit.CanInterpolate(mathPoints)) 
+            else if (hermit.CanInterpolate(MathPoints)) 
             {
-                ResultPolynom = hermit.Interpolate(mathPoints);
+                ResultPolynom = hermit.Interpolate(MathPoints);
                 InterpolationResult = ResultPolynom.Display();
             }
             else
@@ -253,6 +255,17 @@ namespace Interpolation_WPF.ViewModels
             CalculatorWindow window = new CalculatorWindow();
 
             window.Show();
+        }
+
+        private void OpenGraphWindow()
+        {
+            if (ResultPolynom != null && MathPoints != null)
+            {
+                GraphWindow window = new GraphWindow(MathPoints, ResultPolynom);
+                window.Show();
+            }
+            else
+                MessageBox.Show("There is no function to display.");
         }
 
         public event PropertyChangedEventHandler? PropertyChanged;

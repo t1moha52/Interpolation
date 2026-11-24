@@ -72,7 +72,8 @@
 
             <Grid>
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="4*"/>
+                    <ColumnDefinition Width="3*"/>
+                    <ColumnDefinition/>
                     <ColumnDefinition/>
                 </Grid.ColumnDefinitions>
 
@@ -82,7 +83,12 @@
                         Command="{Binding InterpolateCommand}"/>
 
                 <Button Margin="5" Grid.Column="1"
-                        Content="+"
+                        Content="📈"
+                        FontSize="30"
+                        Command="{Binding OpenGraphWindowCommand}"/>
+
+                <Button Margin="5" Grid.Column="2"
+                        Content="+ / *"
                         FontSize="20"
                         Command="{Binding CalculatorCommand}"/>
             </Grid>
