@@ -22,10 +22,18 @@ namespace Interpolation_WPF.ViewModels
             Points = points;
             Polynom = polynom;
 
+            double minX = Points.Min(p => p.X);
+            double maxX = Points.Max(p => p.X);
+
+            double minY = Points.Min(p => p.Y[0]);
+            double maxY = Points.Max(p => p.Y[0]);
+
+            double padding = Math.Max((maxX - minX) * 0.1, 5);
+
             PlotModel = new PlotModel
             {
                 Title = "Interpolation Graph",
-                Subtitle = "Interpolation polynomial and input points",
+                Subtitle = "f(x) = " + Polynom.Display(),
                 PlotType = PlotType.Cartesian
             };
 
@@ -36,7 +44,10 @@ namespace Interpolation_WPF.ViewModels
                 AxislineStyle = LineStyle.Solid,
                 AxislineThickness = 2,
                 MajorGridlineStyle = LineStyle.Solid,
-                MinorGridlineStyle = LineStyle.Dot
+                MinorGridlineStyle = LineStyle.Dot,
+
+                Minimum = minX - padding,
+                Maximum = maxX + padding
             });
 
             PlotModel.Axes.Add(new LinearAxis
@@ -46,7 +57,10 @@ namespace Interpolation_WPF.ViewModels
                 AxislineStyle = LineStyle.Solid,
                 AxislineThickness = 2,
                 MajorGridlineStyle = LineStyle.Solid,
-                MinorGridlineStyle = LineStyle.Dot
+                MinorGridlineStyle = LineStyle.Dot,
+
+                Minimum = minY - padding,
+                Maximum = maxY + padding
             });
 
             PlotModel.Series.Add(CreateFunction());

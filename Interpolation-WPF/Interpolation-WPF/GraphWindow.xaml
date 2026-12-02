@@ -6,15 +6,10 @@
         xmlns:local="clr-namespace:Interpolation_WPF"
         xmlns:oxy="http://oxyplot.org/wpf"
         mc:Ignorable="d"
-        Title="GraphWindow" Height="450" Width="600">
+        Title="GraphWindow" Height="600" Width="600">
     <Grid>
-        <Grid.RowDefinitions>
-            <RowDefinition/>
-            <RowDefinition Height="7*"/>
-        </Grid.RowDefinitions>
         
-        
-        <oxy:PlotView Grid.Row ="1" Margin ="5"
+        <oxy:PlotView Margin ="5"
                       Model="{Binding PlotModel}"/>
     </Grid>
 
